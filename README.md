@@ -244,7 +244,7 @@ The stuff I got wrong, including the dumb ones. Leaving these out would make the
 
 ### Working on now (October 2026)
 
-- **Remote login to the desktop after Wake-on-LAN.** Waking it is solved; the next step is getting past the Windows lock screen remotely. The plan is OpenSSH Server first (it works without anyone logged in, and it goes into the same SSH gateway as everything else), then a self-hosted remote desktop tool for the GUI. The point is to run the desktop as an always-on server, since it also hosts the local AI model.
+- **Remote login to the desktop after Wake-on-LAN.** Waking it is solved; the next step is getting past the Windows lock screen remotely. OpenSSH Server is now installed with key-only login through the same SSH gateway as everything else (it works without anyone logged in). Next is proving it survives a full shutdown and wake, then a self-hosted remote desktop tool for the GUI. The point is to run the desktop as an always-on server, since it also hosts the local AI model.
 - **A real job for the Raspberry Pi.** First, a backup Tailscale subnet router so remote access doesn't depend only on the firewall. Then either a RADIUS server for WPA-Enterprise Wi-Fi on a test SSID (per-user logins instead of one shared password) or a floating DNS address shared with the secondary resolver using VRRP (Keepalived).
 - **Finishing the Suricata pipeline**: a custom rule that fires on a harmless test DNS name, then forwarding alerts to Wazuh.
 
