@@ -4,6 +4,11 @@ What changed in the lab, newest first. Dates are when the work was done where I 
 
 ---
 
+## 2026-10-15
+- Set up a second user on the domain-joined laptop: a regular AD account (no admin rights), a private personal folder on the NAS, and a separate disk-unlock passphrase in its own LUKS key slot so the primary passphrase never has to be shared. The new login failed at first because the laptop's DNS didn't know the internal domain; fixed by pointing the Wi-Fi profile at the domain controller first ([write-up](docs/05-new-domain-user-sssd-offline.md)).
+- Looked into joining the NAS to the domain. Reports from other owners say the join fails against a domain at the newest functional level, so the NAS uses local accounts for now.
+- Applied for a networking grant to fund exam vouchers and a second lab node.
+
 ## 2026-10-10 (evening)
 - Recovered the DNS/SIEM box after it booted without its USB backup drive and dropped into emergency mode. Added `nofail` to the drive's mount line so a missing drive can't block boot again ([write-up](docs/04-missing-mount-emergency-mode.md)).
 - Cable cleanup in the rack: power and network separated, zip-tied loosely through the floor slots, nothing re-patched to a different switch port. Wrote a shutdown runbook of what can be unplugged and what needs a clean shutdown first.

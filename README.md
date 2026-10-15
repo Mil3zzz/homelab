@@ -1,6 +1,6 @@
 # Home Lab
 
-**Last updated: October 10, 2026** · [Changelog: what changed and when](CHANGELOG.md)
+**Last updated: October 15, 2026** · [Changelog: what changed and when](CHANGELOG.md)
 
 A segmented, monitored home network I built to actually learn networking and sysadmin work, not just read about it. Active Directory with AD-integrated DNS, four VLANs behind an OPNsense firewall, two independent DNS resolvers on separate hardware, single sign-on with MFA in front of the admin panels, a Wazuh SIEM watching four endpoints, a Suricata intrusion detection system on the firewall, a local AI server on my desktop's GPU, Prometheus and Grafana charting the hardware, a hardened NAS with layered backups, and remote access that doesn't need any inbound ports opened.
 
@@ -211,6 +211,7 @@ These are the parts of this project I'd actually want to talk through in an inte
 2. **[Domain join working, login failing on a correct password](docs/02-kerberos-clock-skew.md)** — authentication broken by clock drift, in a way that looked nothing like a time problem.
 3. **[WireGuard handshaking fine, traffic going nowhere](docs/03-wireguard-to-tailscale.md)** — double NAT, a wrong endpoint, and eventually switching tools instead of grinding further.
 4. **[Server answers ping but nothing else works](docs/04-missing-mount-emergency-mode.md)** — a missing optional drive put the whole box into emergency mode, and a one-word fstab option fixed it for good.
+5. **[A new domain user couldn't log in, but mine could](docs/05-new-domain-user-sssd-offline.md)** — "authentication failed" that was really DNS: SSSD was offline and a cached login hid it.
 
 ### Smaller ones
 
