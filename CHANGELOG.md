@@ -4,10 +4,18 @@ What changed in the lab, newest first. Dates are when the work was done where I 
 
 ---
 
+## 2026-11-14
+- Redrew the topology diagram to match the lab as it is now: Suricata on the firewall, the Termix SSH gateway, Cloudflare Access and the Workers AI alert pipeline, and Uptime Kuma shown on the edge Pi where it actually runs.
+- README brought up to date: the local AI server is marked retired (see 2026-10-11), and the roadmap now lists the second node I'm planning for a Proxmox cluster.
+- No new builds between mid-October and now. School came first for a few weeks.
+
 ## 2026-10-15
 - Set up a second user on the domain-joined laptop: a regular AD account (no admin rights), a private personal folder on the NAS, and a separate disk-unlock passphrase in its own LUKS key slot so the primary passphrase never has to be shared. The new login failed at first because the laptop's DNS didn't know the internal domain; fixed by pointing the Wi-Fi profile at the domain controller first ([write-up](docs/05-new-domain-user-sssd-offline.md)).
 - Looked into joining the NAS to the domain. Reports from other owners say the join fails against a domain at the newest functional level, so the NAS uses local accounts for now.
 - Applied for a networking grant to fund exam vouchers and a second lab node.
+
+## 2026-10-11
+- Retired the local AI server four days after building it. On a real task the planning assistant looped instead of planning, and a general chatbot on a mid-size local model wasn't better than tools I already had. The AI that stays is the kind that works on the lab's own data: the alert helper and the daily Wazuh digest.
 
 ## 2026-10-10 (evening)
 - Recovered the DNS/SIEM box after it booted without its USB backup drive and dropped into emergency mode. Added `nofail` to the drive's mount line so a missing drive can't block boot again ([write-up](docs/04-missing-mount-emergency-mode.md)).

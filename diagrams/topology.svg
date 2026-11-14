@@ -19,7 +19,7 @@
 
   <rect width="1200" height="900" fill="#f8fafc"/>
   <text x="30" y="40" font-size="22" font-weight="700" fill="#0f172a">Home Lab Topology</text>
-  <text x="30" y="62" class="s">Addresses and hostnames genericized. Updated Oct 2026.</text>
+  <text x="30" y="62" class="s">Addresses and hostnames genericized. Updated Nov 2026.</text>
 
   <!-- Edge -->
   <rect x="520" y="30" width="160" height="44" class="box"/>
@@ -29,10 +29,10 @@
   <text x="600" y="122" text-anchor="middle" class="t">ISP gateway</text>
   <text x="600" y="140" text-anchor="middle" class="s">router mode (double NAT upstream)</text>
 
-  <rect x="455" y="180" width="290" height="74" class="box" style="fill:#fff7ed;stroke:#c2410c"/>
+  <rect x="425" y="180" width="350" height="74" class="box" style="fill:#fff7ed;stroke:#c2410c"/>
   <text x="600" y="202" text-anchor="middle" class="t">OPNsense firewall / router</text>
   <text x="600" y="220" text-anchor="middle" class="s">inter-VLAN routing · stateful rules · DHCP (dnsmasq)</text>
-  <text x="600" y="237" text-anchor="middle" class="s">mDNS repeater · Tailscale subnet router + exit node</text>
+  <text x="600" y="237" text-anchor="middle" class="s">Suricata IDS (alert-only) · mDNS repeater · Tailscale router + exit node</text>
 
   <path d="M600 74 V100" class="line"/>
   <path d="M600 152 V180" class="line"/>
@@ -41,19 +41,24 @@
   <rect x="860" y="100" width="300" height="58" class="box" style="fill:#eff6ff;stroke:#1d4ed8"/>
   <text x="1010" y="123" text-anchor="middle" class="t">Remote devices (Tailscale)</text>
   <text x="1010" y="141" text-anchor="middle" class="s">reach internal subnets, exit through home DNS</text>
-  <path d="M860 135 C 800 150, 780 190, 745 205" class="line" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <path d="M860 135 C 820 150, 805 190, 775 205" class="line" stroke-dasharray="6 4" marker-end="url(#arr)"/>
 
   <rect x="40" y="100" width="300" height="58" class="box" style="fill:#eff6ff;stroke:#1d4ed8"/>
-  <text x="190" y="123" text-anchor="middle" class="t">Cloudflare Tunnel + WAF</text>
-  <text x="190" y="141" text-anchor="middle" class="s">outbound only, geo-blocked, no open ports</text>
+  <text x="190" y="123" text-anchor="middle" class="t">Cloudflare Tunnel + Access + WAF</text>
+  <text x="190" y="141" text-anchor="middle" class="s">outbound only, one identity allowed, no open ports</text>
 
-  <path d="M340 135 C 400 150, 420 190, 455 205" class="line" stroke-dasharray="6 4" marker-start="url(#arr)"/>
-  <text x="330" y="178" class="s">tunnel from edge host</text>
+  <path d="M340 135 C 380 150, 395 190, 425 205" class="line" stroke-dasharray="6 4" marker-start="url(#arr)"/>
+  <text x="378" y="143" class="s">tunnel from edge host</text>
+
+  <rect x="40" y="186" width="300" height="58" class="box" style="fill:#eff6ff;stroke:#1d4ed8"/>
+  <text x="190" y="209" text-anchor="middle" class="t">Workers AI (alert helper + digest)</text>
+  <text x="190" y="227" text-anchor="middle" class="s">Kuma alerts and Wazuh summaries → Discord</text>
+  <path d="M190 158 V186" class="line"/>
 
   <!-- Switch + AP -->
   <rect x="470" y="290" width="260" height="52" class="box"/>
   <text x="600" y="312" text-anchor="middle" class="t">Core managed switch (802.1Q)</text>
-  <text x="600" y="330" text-anchor="middle" class="s">untagged access ports · PVID per port</text>
+  <text x="600" y="330" text-anchor="middle" class="s">access ports with PVIDs · rescue port</text>
   <path d="M600 254 V290" class="trunk"/>
   <text x="610" y="276" class="s">tagged trunk (all VLANs)</text>
 
@@ -86,8 +91,11 @@
   <text x="67" y="485" class="t" style="font-size:13px">Domain controller</text>
   <text x="67" y="501" class="s">AD DS + AD-integrated DNS · root hints off</text>
 
-  <rect x="55" y="518" width="270" height="44" class="box"/>
+  <rect x="55" y="518" width="130" height="44" class="box"/>
   <text x="67" y="537" class="t" style="font-size:13px">Docker node</text>
+  <rect x="195" y="518" width="130" height="44" class="box"/>
+  <text x="207" y="537" class="t" style="font-size:13px">Termix</text>
+  <text x="207" y="553" class="s">SSH gateway · TOTP</text>
   <text x="67" y="553" class="s">Immich · Portainer</text>
 
   <rect x="55" y="570" width="130" height="44" class="box"/>
@@ -104,7 +112,7 @@
 
   <rect x="55" y="674" width="270" height="44" class="box" style="fill:#fff7ed;stroke:#c2410c"/>
   <text x="67" y="693" class="t" style="font-size:13px">Monitoring (LXC)</text>
-  <text x="67" y="709" class="s">Prometheus · Grafana · Uptime Kuma</text>
+  <text x="67" y="709" class="s">Prometheus · Grafana · Semaphore (Ansible)</text>
 
   <!-- Secondary + Pi -->
   <rect x="355" y="432" width="200" height="120" rx="10" fill="#fff" stroke="#047857" stroke-width="1.5"/>
@@ -118,7 +126,7 @@
   <rect x="355" y="562" width="200" height="120" rx="10" fill="#fff" stroke="#047857" stroke-width="1.5"/>
   <text x="455" y="584" text-anchor="middle" class="t">Edge host (Raspberry Pi)</text>
   <text x="367" y="605" class="s">Pi-hole + Unbound (resolver A)</text>
-  <text x="367" y="622" class="s">Cloudflare Tunnel</text>
+  <text x="367" y="622" class="s">Uptime Kuma · Cloudflare Tunnel</text>
   <text x="367" y="639" class="s">Nginx Proxy Manager</text>
   <text x="367" y="656" class="s">CrowdSec</text>
   <text x="367" y="673" class="s">Node Exporter + cAdvisor</text>
@@ -140,8 +148,8 @@
   <text x="612" y="490" class="s">LUKS full-disk encryption</text>
   <rect x="600" y="512" width="170" height="68" class="box"/>
   <text x="612" y="533" class="t" style="font-size:13px">Windows desktop</text>
-  <text x="612" y="550" class="s">non-domain</text>
-  <text x="612" y="567" class="s">maps the NAS share</text>
+  <text x="612" y="550" class="s">non-domain · SMB to NAS</text>
+  <text x="612" y="567" class="s">SSH key-only · Wake-on-LAN</text>
 
   <!-- VLAN 30 -->
   <rect x="800" y="395" width="170" height="200" rx="12" fill="#fefce8" stroke="#a16207" stroke-width="1.5"/>
