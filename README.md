@@ -212,6 +212,7 @@ These are the parts of this project I'd actually want to talk through in an inte
 3. **[WireGuard handshaking fine, traffic going nowhere](docs/03-wireguard-to-tailscale.md)** — double NAT, a wrong endpoint, and eventually switching tools instead of grinding further.
 4. **[Server answers ping but nothing else works](docs/04-missing-mount-emergency-mode.md)** — a missing optional drive put the whole box into emergency mode, and a one-word fstab option fixed it for good.
 5. **[A new domain user couldn't log in, but mine could](docs/05-new-domain-user-sssd-offline.md)** — "authentication failed" that was really DNS: SSSD was offline and a cached login hid it.
+6. **[Full Wi-Fi bars, but my phone was quietly using cellular](docs/06-wifi-full-bars-no-internet-vlan-trunk.md)** — "bad coverage" that was really a tagged/untagged mismatch between the access point and its switch port.
 
 ### Smaller ones
 

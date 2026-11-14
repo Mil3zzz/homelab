@@ -5,6 +5,7 @@ What changed in the lab, newest first. Dates are when the work was done where I 
 ---
 
 ## 2026-11-14
+- Wrote up a Wi-Fi fix from earlier this month: wireless clients had full signal but no internet because the access point tagged its SSID with the client VLAN while its switch port was an untagged access port. The port is now a trunk. [Write-up](docs/06-wifi-full-bars-no-internet-vlan-trunk.md).
 - Redrew the topology diagram to match the lab as it is now: Suricata on the firewall, the Termix SSH gateway, Cloudflare Access and the Workers AI alert pipeline, and Uptime Kuma shown on the edge Pi where it actually runs.
 - README brought up to date: the local AI server is marked retired (see 2026-10-11), and the roadmap now lists the second node I'm planning for a Proxmox cluster.
 - No new builds between mid-October and now. School came first for a few weeks.
