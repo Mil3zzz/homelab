@@ -1,6 +1,6 @@
 # Home Lab
 
-**Last updated: November 14, 2026** · [Changelog: what changed and when](CHANGELOG.md)
+**Last updated: December 16, 2026** · [Changelog: what changed and when](CHANGELOG.md)
 
 A segmented, monitored home network I built to actually learn networking and sysadmin work, not just read about it. Active Directory with AD-integrated DNS, four VLANs behind an OPNsense firewall, two independent DNS resolvers on separate hardware, single sign-on with MFA in front of the admin panels, a Wazuh SIEM watching four endpoints, a Suricata intrusion detection system on the firewall, AI-written alert triage and daily SIEM digests, Prometheus and Grafana charting the hardware, a hardened NAS with layered backups, and remote access that doesn't need any inbound ports opened.
 
@@ -28,13 +28,14 @@ Most of what I've actually learned here came from things breaking. The write-ups
 |---|---|---|
 | Firewall / router | OPNsense | Inter-VLAN routing, stateful rules, outbound NAT, DHCP via dnsmasq |
 | Hypervisor | Proxmox VE (bare metal) | Domain controller, Docker node, Nextcloud, Authentik, a monitoring container, a Linux practice VM |
+| Compute node | Proxmox VE on a repurposed desktop (Ryzen 5 5500, RTX 3060), dedicated Intel NIC for management | Installed December 2026. Heavy workloads and lab VMs move here once it's clustered with the main hypervisor |
 | Domain controller | Windows Server | AD DS + AD-integrated DNS |
 | Secondary resolver / services | Ubuntu Server (dedicated mini PC) | Pi-hole + Unbound, Wazuh manager, off-box backup target |
 | Storage | 2-bay NAS, RAID 1 on NAS-rated CMR drives, Btrfs | File shares over SMB3, daily snapshots |
 | Network edge | Raspberry Pi | Pi-hole + Unbound, Cloudflare Tunnel, CrowdSec, reverse proxy |
 | Switching | Two managed 802.1Q switches | Core switch plus a second switch joined by a tagged trunk; untagged access ports with matching PVIDs |
 | Wireless | Managed access point | Per-SSID VLAN mapping over a tagged trunk |
-| Power | UPS + NUT | Firewall, switch, both servers, and the NAS on battery; clean shutdown when it runs low |
+| Power | UPS + NUT | NUT on the hypervisor reads the UPS and shuts it down cleanly when the battery runs low; the secondary node and the Pi get the signal over the network. Adding the NAS is next. The compute node is on surge protection only |
 
 ---
 
@@ -244,15 +245,15 @@ The stuff I got wrong, including the dumb ones. Leaving these out would make the
 
 ## Roadmap
 
-### Working on now (November 2026)
+### Working on now (December 2026)
 
+- **A two-node Proxmox cluster.** The compute node is installed and updated (see the changelog for 2026-12-16). Next: match versions with the main hypervisor, form the cluster with the Pi as the third vote (a QDevice, so losing one node doesn't stall the other), give the compute node its own VLAN trunk, then move Immich and the lab VMs over and add a second domain controller.
 - **Remote login to the desktop after Wake-on-LAN.** Waking it is solved; the next step is getting past the Windows lock screen remotely. OpenSSH Server is now installed with key-only login through the same SSH gateway as everything else (it works without anyone logged in). Next is proving it survives a full shutdown and wake, then a self-hosted remote desktop tool for the GUI. The point is to run the desktop as an always-on server.
 - **A real job for the Raspberry Pi.** First, a backup Tailscale subnet router so remote access doesn't depend only on the firewall. Then either a RADIUS server for WPA-Enterprise Wi-Fi on a test SSID (per-user logins instead of one shared password) or a floating DNS address shared with the secondary resolver using VRRP (Keepalived).
 - **Finishing the Suricata pipeline**: a custom rule that fires on a harmless test DNS name, then forwarding alerts to Wazuh.
 
 ### Later
 
-- A second always-on node (a refurbished mini PC) so I can build a Proxmox cluster and practice failover
 - A site-to-site VPN to a simulated branch office (a VyOS router on an isolated Proxmox network), which avoids my ISP's double NAT entirely
 - A quarantine VLAN for isolating anything suspect
 - Per-VM and per-container stats from Proxmox on the Grafana dashboard

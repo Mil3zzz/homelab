@@ -4,6 +4,18 @@ What changed in the lab, newest first. Dates are when the work was done where I 
 
 ---
 
+## 2026-12-16
+- **Built a second Proxmox node** from my old desktop instead of buying a mini PC: Ryzen 5 5500, 16 GB, RTX 3060, NVMe. Its job is heavy lifting (lab VMs, Immich, a second domain controller), not sitting idle as a spare.
+- Added an Intel I210 network card for management and future cluster traffic, because that link is the one that must not drop. The onboard port is reserved for a VLAN trunk for VMs. Confirmed the card was a genuine Intel part from its PCI ID (8086:1533) before relying on it.
+- BIOS for a headless server: hardware virtualization and IOMMU on, power back on after an outage, and no "press F1 to continue" stop at boot, since nobody will be there to press it.
+- Installed Proxmox VE 9.3 from an ISO I checked against the published SHA-256 hash, with a static address on the management network. Swapped the enterprise repository (needs a paid subscription) for the no-subscription one and fully updated it.
+- First boot had no network. `ip -br link` showed the Intel port up but NO-CARRIER: the cable was in the onboard port. Moved it and it came up. Checking the physical layer first saved a lot of guessing.
+- Earlier this month: the old CPU came out of the socket with the cooler during a repaste and bent pins, so this build has a replacement CPU ([mistakes](docs/mistakes.md)).
+
+## 2026-12-02
+- **Found that NUT was never actually installed on the hypervisor**, even though this README said the UPS shut things down cleanly. Installed it, set shutdown at 50% battery or 5 minutes of runtime left, and made the hypervisor a NUT network server. The secondary node and the Pi are network clients, through a firewall rule that only opens the NUT port from the server VLAN to the hypervisor. The NAS is next.
+- **Found the weekly Ansible patching had failed every run since October 11.** Switching SSH to key-only on October 6 broke the password login the patching job used, and nothing alerted on the failures. Fixed it with a dedicated Ed25519 key that only works from the automation server's address (`from=` in `authorized_keys`). Both patch jobs are green again and the secondary node caught up on about 40 updates. Still to add: an alert when the job doesn't report success.
+
 ## 2026-11-14
 - Wrote up a Wi-Fi fix from October: wireless clients had full signal but no internet because the access point tagged its SSID with the client VLAN while its switch port was an untagged access port. The port is now a trunk. [Write-up](docs/06-wifi-full-bars-no-internet-vlan-trunk.md).
 - Redrew the topology diagram to match the lab as it is now: Suricata on the firewall, the Termix SSH gateway, Cloudflare Access and the Workers AI alert pipeline, and Uptime Kuma shown on the edge Pi where it actually runs.

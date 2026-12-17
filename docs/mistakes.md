@@ -80,6 +80,24 @@ My laptop's first install had no full-disk encryption at all. Didn't notice unti
 
 Reinstalled with LUKS this time. Encryption is what actually addresses that specific risk; account management doesn't touch it.
 
+### Trusting my own README about the UPS
+
+The README said the UPS would shut everything down cleanly when the battery ran low. When I finally went to check a battery reading, `upsc` wasn't even a command: NUT wasn't installed on the hypervisor. The UPS was plugged in over USB and nothing was listening to it. A real outage would have run the battery flat and dropped everything hard.
+
+Installed and configured it, and this time checked it: live readings from the UPS, and the clients showing up as connected. Documentation is a claim, not evidence. If I haven't checked it, it doesn't go in the README.
+
+### Hardening that quietly broke the automation
+
+I switched SSH on two servers to key-only, proved I could still log in, and moved on. What I didn't check was what else logged in with a password. The weekly Ansible patching job did, and it failed every run for about seven weeks. Nothing alerted, so nobody knew.
+
+Fixed it with a dedicated key that only works from the automation server's address. The bigger fix is still coming: an alert when the job *doesn't* report success. "I'll notice if it breaks" turned out to be false.
+
+### Pulling a CPU out with the cooler
+
+Went to replace the thermal paste on an old desktop and lifted the stock cooler straight up. The dried paste had glued them together, and the CPU came out of the socket with it. Two pins bent getting them apart, so that build got a replacement CPU.
+
+Warm the paste first (run the machine for a few minutes, or use a hair dryer), then twist the cooler gently side to side before lifting.
+
 ---
 
 ## Patterns worth generalizing
